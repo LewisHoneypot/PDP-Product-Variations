@@ -1,7 +1,7 @@
 # Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
 
 client_id = "f18c06f12c5defb90d1814fa39174364"
-name = "pdp-product-variations"
+name = "PDP Product Variations"
 application_url = "https://example.com"
 embedded = true
 

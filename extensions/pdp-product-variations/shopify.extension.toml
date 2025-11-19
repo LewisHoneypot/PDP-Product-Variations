@@ -1,0 +1,13 @@
+name = "PDP Product Variations"
+type = "theme"
+uid = "..."
+
+[[blocks]]
+name = "colours"
+type = "block"
+target = "product"
+
+[[blocks]]
+name = "sizes"
+type = "block"
+target = "product"
