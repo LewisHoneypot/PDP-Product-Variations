@@ -79,8 +79,9 @@
   }
 
   .colour-thumbs-row h2 {
-    font-size: 18px;
+    font-size: {{ block.settings.title_font_size }}px;
     margin-bottom: 10px;
+    color: {{ block.settings.title_colour }};
   }
 
   /* Thumbnail row */
@@ -99,7 +100,7 @@
     width: {{ block.settings.thumbnail_size }}px;
     height: {{ block.settings.thumbnail_size }}px;
     object-fit: cover;
-    border-radius: 6px;
+    border-radius: {{ block.settings.border_radius }}px;
     border: 2px solid #eee;
   }
 
@@ -120,7 +121,7 @@
     left: 0;
     opacity: 0;
     transition: opacity 0.35s ease; /* match main image */
-    border: 2px solid #000;
+    border: {{ block.settings.border_thickness }}px solid {{ block.settings.border_colour }};
   }
 
   .colour-thumbs-row .thumb-row .thumb-wrapper:hover .hover-img {
@@ -165,6 +166,45 @@
       "id": "colours_title",
       "label": "Title",
       "default": "Colours"
+    },
+    {
+      "type": "range",
+      "id": "title_font_size",
+      "label": "Title Font Size",
+      "default": 18,
+      "min": 12,
+      "max": 24,
+      "step": 1
+    },
+    {
+      "type": "color",
+      "id": "title_colour",
+      "label": "Title Colour",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "Border Radius",
+      "default": 6,
+      "min": 0,
+      "max": 50,
+      "step": 1
+    },
+    {
+      "type": "range",
+      "id": "border_thickness",
+      "label": "Border Thickness",
+      "default": 2,
+      "min": 0,
+      "max": 5,
+      "step": 1
+    },
+    {
+      "type": "color",
+      "id": "border_colour",
+      "label": "Border Colour",
+      "default": "#000000"
     },
     {
       "type": "range",
