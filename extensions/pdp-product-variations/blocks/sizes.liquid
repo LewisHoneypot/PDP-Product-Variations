@@ -1,24 +1,44 @@
 {% assign current_product = product %}
 {% assign all_products = collections.all.products %}
 
-{% assign current_range = product.metafields[block.settings.range_namespace][block.settings.range_key] %}
-{% assign current_colour = product.metafields[block.settings.colour_namespace][block.settings.colour_key] %}
+{%- comment -%}
+  RANGE metafield
+{%- endcomment -%}
+{% assign range_parts = block.settings.range_metafield | split: '.' %}
+{% assign range_namespace = range_parts[0] %}
+{% assign range_key = range_parts[1] %}
 
+{% assign current_range = product.metafields[range_namespace][range_key] %}
+
+{%- comment -%}
+  COLOUR metafield
+{%- endcomment -%}
+{% assign colour_parts = block.settings.colour_metafield | split: '.' %}
+{% assign colour_namespace = colour_parts[0] %}
+{% assign colour_key = colour_parts[1] %}
+
+{% assign current_colour = product.metafields[colour_namespace][colour_key] %}
+
+{%- comment -%}
+  Build matching products
+{%- endcomment -%}
 {% assign matching_products = '' %}
 {% for p in all_products %}
-  {% assign p_range = p.metafields[block.settings.range_namespace][block.settings.range_key] %}
-  {% assign p_colour = p.metafields[block.settings.colour_namespace][block.settings.colour_key] %}
+
+  {% assign p_range = p.metafields[range_namespace][range_key] %}
+  {% assign p_colour = p.metafields[colour_namespace][colour_key] %}
 
   {% if p_range == current_range and p_colour == current_colour and p.handle != current_product.handle %}
     {% assign matching_products = matching_products | append: p.handle | append: ',' %}
   {% endif %}
+
 {% endfor %}
 
 {% assign matching_array = matching_products | split: ',' %}
 
 {% if matching_array.size > 0 %}
   <div class="size-thumbs-row">
-    <h2>Sizes</h2>
+    <h2>{{ block.settings.sizes_title }}</h2>
 
     <div class="thumb-row">
       {% for h in matching_array %}
@@ -149,37 +169,36 @@
   "target": "section",
   "settings": [
     {
+      "type": "text",
+      "id": "sizes_title",
+      "label": "Title",
+      "default": "Sizes"
+    },
+    {
       "type": "range",
       "id": "thumbnail_size",
       "default": 80,
       "min": 50,
-      "max": 100,
-      "step": 1,
+      "max": 200,
+      "step": 2,
       "label": "Image Size"
     },
     {
-      "type": "text",
-      "id": "range_namespace",
-      "label": "Range Metafield Namespace",
-      "default": "custom"
+      "type": "header",
+      "content": "Metafields",
+      "info": "DO NOT Connect dynamic source"
     },
     {
       "type": "text",
-      "id": "range_key",
-      "label": "Range Metafield Key",
-      "default": "range_name"
+      "id": "range_metafield",
+      "label": "Range Metafield (type like 'custom.range_name')",
+      "default": "custom.range_name"
     },
     {
       "type": "text",
-      "id": "colour_namespace",
-      "label": "Colour Metafield Namespace",
-      "default": "custom"
-    },
-    {
-      "type": "text",
-      "id": "colour_key",
-      "label": "Colour Metafield Key",
-      "default": "color"
+      "id": "colour_metafield",
+      "label": "Colour Metafield (type like 'custom.color')",
+      "default": "custom.color"
     }
   ]
 }

@@ -1,42 +1,56 @@
 {% assign current_product = product %}
 {% assign all_products = collections.all.products %}
 
-{% assign current_range = product.metafields[block.settings.range_namespace][block.settings.range_key] %}
-{% assign current_model = product.metafields[block.settings.model_namespace][block.settings.model_key] %}
+{%- comment -%}
+  Split metafield selections into namespace + key
+{%- endcomment -%}
+
+{% assign range_parts = block.settings.range_metafield | split: '.' %}
+{% assign range_namespace = range_parts[0] %}
+{% assign range_key = range_parts[1] %}
+
+{% assign model_parts = block.settings.model_metafield | split: '.' %}
+{% assign model_namespace = model_parts[0] %}
+{% assign model_key = model_parts[1] %}
+
+{% assign colour_parts = block.settings.colour_metafield | split: '.' %}
+{% assign colour_namespace = colour_parts[0] %}
+{% assign colour_key = colour_parts[1] %}
 
 {%- comment -%}
-  Build a list of matching products
+  Current product metafield values
 {%- endcomment -%}
+{% assign current_range = product.metafields[range_namespace][range_key] %}
+{% assign current_model = product.metafields[model_namespace][model_key] %}
+
 {% assign matching_products = '' %}
 {% for p in all_products %}
-  {% assign p_range = p.metafields[block.settings.range_namespace][block.settings.range_key] %}
-  {% assign p_model = p.metafields[block.settings.model_namespace][block.settings.model_key] %}
+  {% assign p_range = p.metafields[range_namespace][range_key] %}
+  {% assign p_model = p.metafields[model_namespace][model_key] %}
 
   {% if p_range == current_range and p_model == current_model and p.handle != current_product.handle %}
     {% assign matching_products = matching_products | append: p.handle | append: ',' %}
   {% endif %}
 {% endfor %}
 
-{%- comment -%}
-  Convert list into array
-{%- endcomment -%}
 {% assign matching_array = matching_products | split: ',' %}
 
 {% if matching_array.size > 0 %}
   <div class="colour-thumbs-row">
-    <h2>Colours</h2>
+    <h2>{{ block.settings.colours_title }}</h2>
 
     <div class="thumb-row">
       {% for h in matching_array %}
         {% assign prod = all_products | where: 'handle', h | first %}
         {% if prod %}
           {% assign second_image = prod.images[1] %}
+          {% assign p_colour = prod.metafields[colour_namespace][colour_key] %}
 
           <a href="{{ prod.url }}" class="thumb-link thumb-wrapper">
             <img
               src="{{ prod.featured_image | image_url: width: block.settings.thumbnail_size }}px"
-              alt="{{ prod.metafields[block.settings.colour_namespace][block.settings.colour_key] }}"
-              title="{{ prod.metafields[block.settings.colour_namespace][block.settings.colour_key] }}"
+              alt="{{ p_colour }}"
+              title="{{ p_colour }}"
               class="thumb-img main-img"
               height="{{ block.settings.thumbnail_size }}px"
               width="{{ block.settings.thumbnail_size }}px"
@@ -45,8 +59,8 @@
             {% if second_image %}
               <img
                 src="{{ second_image | image_url: width: block.settings.thumbnail_size }}px"
-                alt="{{ prod.metafields[block.settings.colour_namespace][block.settings.colour_key] }}"
-                title="{{ prod.metafields[block.settings.colour_namespace][block.settings.colour_key] }}"
+                alt="{{ p_colour }}"
+                title="{{ p_colour }}"
                 class="thumb-img hover-img"
                 height="{{ block.settings.thumbnail_size }}px"
                 width="{{ block.settings.thumbnail_size }}px"
@@ -147,49 +161,42 @@
   "target": "section",
   "settings": [
     {
+      "type": "text",
+      "id": "colours_title",
+      "label": "Title",
+      "default": "Colours"
+    },
+    {
       "type": "range",
       "id": "thumbnail_size",
+      "label": "Image Size",
       "default": 80,
       "min": 50,
-      "max": 100,
-      "step": 1,
-      "label": "Image Size"
+      "max": 200,
+      "step": 2
+    },
+    {
+      "type": "header",
+      "content": "Metafields",
+      "info": "DO NOT Connect dynamic source"
     },
     {
       "type": "text",
-      "id": "range_namespace",
-      "label": "Range Name Metafield Namespace",
-      "default": "custom"
+      "id": "range_metafield",
+      "label": "Range Metafield (e.g. custom.range_name)",
+      "default": "custom.range_name"
     },
     {
       "type": "text",
-      "id": "range_key",
-      "label": "Range Name Metafield Key",
-      "default": "range_name"
+      "id": "model_metafield",
+      "label": "Model Metafield (e.g. custom.model)",
+      "default": "custom.model"
     },
     {
       "type": "text",
-      "id": "model_namespace",
-      "label": "Model Metafield Namespace",
-      "default": "custom"
-    },
-    {
-      "type": "text",
-      "id": "model_key",
-      "label": "Model Metafield Key",
-      "default": "model"
-    },
-    {
-      "type": "text",
-      "id": "colour_namespace",
-      "label": "Colour Name Metafield Namespace",
-      "default": "Details"
-    },
-    {
-      "type": "text",
-      "id": "colour_key",
-      "label": "Colour Name Metafield Key",
-      "default": "Colour"
+      "id": "colour_metafield",
+      "label": "Colour Name Metafield (e.g. Details.Colour)",
+      "default": "Details.Colour"
     }
   ]
 }
