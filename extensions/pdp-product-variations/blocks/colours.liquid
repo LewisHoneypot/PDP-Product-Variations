@@ -9,10 +9,10 @@
 {%- endcomment -%}
 {% assign matching_products = '' %}
 {% for p in all_products %}
-  {% if p.metafields[block.settings.range_namespace][block.settings.range_key] == current_range
-    and p.metafields[block.settings.model_namespace][block.settings.model_key] == current_model
-    and p.handle != current_product.handle
-  %}
+  {% assign p_range = p.metafields[block.settings.range_namespace][block.settings.range_key] %}
+  {% assign p_model = p.metafields[block.settings.model_namespace][block.settings.model_key] %}
+
+  {% if p_range == current_range and p_model == current_model and p.handle != current_product.handle %}
     {% assign matching_products = matching_products | append: p.handle | append: ',' %}
   {% endif %}
 {% endfor %}

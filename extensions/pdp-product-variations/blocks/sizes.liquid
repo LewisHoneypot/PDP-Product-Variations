@@ -1,25 +1,19 @@
 {% assign current_product = product %}
 {% assign all_products = collections.all.products %}
 
-{% assign current_range = current_product.metafields.custom.range_name %}
-{% assign current_colour = current_product.metafields.custom.color %}
+{% assign current_range = product.metafields[block.settings.range_namespace][block.settings.range_key] %}
+{% assign current_colour = product.metafields[block.settings.colour_namespace][block.settings.colour_key] %}
 
-{%- comment -%}
-  Build a list of matching products (same range + same colour, different size)
-{%- endcomment -%}
 {% assign matching_products = '' %}
 {% for p in all_products %}
-  {% if p.metafields.custom.range_name == current_range
-    and p.metafields.custom.color == current_colour
-    and p.handle != current_product.handle
-  %}
+  {% assign p_range = p.metafields[block.settings.range_namespace][block.settings.range_key] %}
+  {% assign p_colour = p.metafields[block.settings.colour_namespace][block.settings.colour_key] %}
+
+  {% if p_range == current_range and p_colour == current_colour and p.handle != current_product.handle %}
     {% assign matching_products = matching_products | append: p.handle | append: ',' %}
   {% endif %}
 {% endfor %}
 
-{%- comment -%}
-  Convert list into array
-{%- endcomment -%}
 {% assign matching_array = matching_products | split: ',' %}
 
 {% if matching_array.size > 0 %}
@@ -162,6 +156,30 @@
       "max": 100,
       "step": 1,
       "label": "Image Size"
+    },
+    {
+      "type": "text",
+      "id": "range_namespace",
+      "label": "Range Metafield Namespace",
+      "default": "custom"
+    },
+    {
+      "type": "text",
+      "id": "range_key",
+      "label": "Range Metafield Key",
+      "default": "range_name"
+    },
+    {
+      "type": "text",
+      "id": "colour_namespace",
+      "label": "Colour Metafield Namespace",
+      "default": "custom"
+    },
+    {
+      "type": "text",
+      "id": "colour_key",
+      "label": "Colour Metafield Key",
+      "default": "color"
     }
   ]
 }
