@@ -1,16 +1,16 @@
 {% assign current_product = product %}
 {% assign all_products = collections.all.products %}
 
-{% assign current_range = current_product.metafields.custom.range_name %}
-{% assign current_model = current_product.metafields.custom.model %}
+{% assign current_range = product.metafields[block.settings.range_namespace][block.settings.range_key] %}
+{% assign current_model = product.metafields[block.settings.model_namespace][block.settings.model_key] %}
 
 {%- comment -%}
   Build a list of matching products
 {%- endcomment -%}
 {% assign matching_products = '' %}
 {% for p in all_products %}
-  {% if p.metafields.custom.range_name == current_range
-    and p.metafields.custom.model == current_model
+  {% if p.metafields[block.settings.range_namespace][block.settings.range_key] == current_range
+    and p.metafields[block.settings.model_namespace][block.settings.model_key] == current_model
     and p.handle != current_product.handle
   %}
     {% assign matching_products = matching_products | append: p.handle | append: ',' %}
@@ -35,8 +35,8 @@
           <a href="{{ prod.url }}" class="thumb-link thumb-wrapper">
             <img
               src="{{ prod.featured_image | image_url: width: block.settings.thumbnail_size }}px"
-              alt="{{ prod.metafields.Details.Colour }}"
-              title="{{ prod.metafields.Details.Colour }}"
+              alt="{{ prod.metafields[block.settings.colour_namespace][block.settings.colour_key] }}"
+              title="{{ prod.metafields[block.settings.colour_namespace][block.settings.colour_key] }}"
               class="thumb-img main-img"
               height="{{ block.settings.thumbnail_size }}px"
               width="{{ block.settings.thumbnail_size }}px"
@@ -45,8 +45,8 @@
             {% if second_image %}
               <img
                 src="{{ second_image | image_url: width: block.settings.thumbnail_size }}px"
-                alt="{{ prod.metafields.Details.Colour }}"
-                title="{{ prod.metafields.Details.Colour }}"
+                alt="{{ prod.metafields[block.settings.colour_namespace][block.settings.colour_key] }}"
+                title="{{ prod.metafields[block.settings.colour_namespace][block.settings.colour_key] }}"
                 class="thumb-img hover-img"
                 height="{{ block.settings.thumbnail_size }}px"
                 width="{{ block.settings.thumbnail_size }}px"
@@ -154,6 +154,42 @@
       "max": 100,
       "step": 1,
       "label": "Image Size"
+    },
+    {
+      "type": "text",
+      "id": "range_namespace",
+      "label": "Range Name Metafield Namespace",
+      "default": "custom"
+    },
+    {
+      "type": "text",
+      "id": "range_key",
+      "label": "Range Name Metafield Key",
+      "default": "range_name"
+    },
+    {
+      "type": "text",
+      "id": "model_namespace",
+      "label": "Model Metafield Namespace",
+      "default": "custom"
+    },
+    {
+      "type": "text",
+      "id": "model_key",
+      "label": "Model Metafield Key",
+      "default": "model"
+    },
+    {
+      "type": "text",
+      "id": "colour_namespace",
+      "label": "Colour Name Metafield Namespace",
+      "default": "Details"
+    },
+    {
+      "type": "text",
+      "id": "colour_key",
+      "label": "Colour Name Metafield Key",
+      "default": "Colour"
     }
   ]
 }
