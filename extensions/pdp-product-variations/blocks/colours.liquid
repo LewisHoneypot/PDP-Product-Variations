@@ -101,7 +101,7 @@
     height: {{ block.settings.thumbnail_size }}px;
     object-fit: cover;
     border-radius: {{ block.settings.border_radius }}px;
-    border: 2px solid #eee;
+    border: {{ block.settings.border_thickness }}px solid {{ block.settings.border_colour }};
   }
 
   /* fade out the main image */
@@ -121,7 +121,7 @@
     left: 0;
     opacity: 0;
     transition: opacity 0.35s ease; /* match main image */
-    border: {{ block.settings.border_thickness }}px solid {{ block.settings.border_colour }};
+    border: {{ block.settings.border_thickness }}px solid {{ block.settings.hover_border_colour }};
   }
 
   .colour-thumbs-row .thumb-row .thumb-wrapper:hover .hover-img {
@@ -204,6 +204,12 @@
       "type": "color",
       "id": "border_colour",
       "label": "Border Colour",
+      "default": "#ededed"
+    },
+    {
+      "type": "color",
+      "id": "hover_border_colour",
+      "label": "Hover Border Colour",
       "default": "#000000"
     },
     {
